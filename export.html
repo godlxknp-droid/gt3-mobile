@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GT3 Car GLB Export</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #111; color: #eee; padding: 24px; }
+    button, select { padding: 10px 16px; font-size: 16px; margin-right: 8px; }
+    #log { margin-top: 16px; white-space: pre-wrap; color: #9c9; }
+  </style>
+</head>
+<body>
+  <h2>GT3 Car GLB Export</h2>
+  <p>Pick a car. The page builds the car in the browser and downloads a .glb file.<br>
+  Named parts (body, glass, aero, lights, interior, rollcage, wheels) and wheel pivots stay separate.</p>
+  <select id="car"></select>
+  <button id="go">Export GLB</button>
+  <div id="log"></div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+    import { createCar, CAR_MODELS } from './src/car.js';
+    import { buildTextures } from './src/textures.js';
+
+    const carEl = document.getElementById('car');
+    const logEl = document.getElementById('log');
+    CAR_MODELS.forEach((m, i) => {
+      const o = document.createElement('option');
+      o.value = String(i);
+      o.textContent = m.name;
+      carEl.appendChild(o);
+    });
+
+    document.getElementById('go').addEventListener('click', () => {
+      logEl.textContent = 'Building car...';
+      try {
+        const model = CAR_MODELS[Number(carEl.value) || 0];
+        const tex = buildTextures();
+        const car = createCar(model, tex);
+        const scene = new THREE.Scene();
+        scene.name = model.id;
+        scene.add(car.group);
+        const exporter = new GLTFExporter();
+        exporter.parse(scene, (result) => {
+          const blob = new Blob([result], { type: 'model/gltf-binary' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = model.id + '-gt3.glb';
+          a.click();
+          logEl.textContent = 'Done: ' + model.id + '-gt3.glb (' + Math.round(blob.size / 1024) + ' KB)';
+        }, (err) => {
+          logEl.textContent = 'Export failed: ' + (err && err.message ? err.message : err);
+        }, { binary: true });
+      } catch (err) {
+        logEl.textContent = 'Error: ' + (err && err.message ? err.message : err);
+      }
+    });
+  </script>
+</body>
+</html>
