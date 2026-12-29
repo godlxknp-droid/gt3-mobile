@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0e14">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>GT3 Apex - Mobile Racing</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud">
+    <div class="hud-group">
+      <div class="chip"><span class="label">LAP</span><span id="lap">1</span></div>
+      <div class="chip"><span class="label">POS</span><span id="pos">4/4</span></div>
+    </div>
+    <div class="hud-group">
+      <div class="chip"><span class="label">TIME</span><span id="time">0:00.000</span></div>
+      <div class="chip"><span class="label">BEST</span><span id="best">--:--.---</span></div>
+    </div>
+  </div>
+
+  <div id="speedo"><span id="speed">0</span><small>KM/H</small></div>
+  <div id="count"></div>
+
+  <div id="touch">
+    <div class="pad left">
+      <button id="btnLeft" aria-label="Steer left">&#9664;</button>
+      <button id="btnRight" aria-label="Steer right">&#9654;</button>
+    </div>
+    <div class="pad right">
+      <button id="btnHand" class="small" aria-label="Handbrake">HB</button>
+      <button id="btnBrake" class="mid" aria-label="Brake">BRAKE</button>
+      <button id="btnGas" class="big" aria-label="Throttle">GAS</button>
+    </div>
+  </div>
+
+  <div id="overlay">
+    <div class="panel">
+      <h1>GT3 <span>APEX</span></h1>
+      <p class="sub">Mobile GT3-style racing</p>
+      <ul class="cars">
+        <li><i style="background:#d6232e"></i>Velox GT3 Evo</li>
+        <li><i style="background:#1f6fe0"></i>Kestrel GT R</li>
+        <li><i style="background:#18a05a"></i>Aurel R-Line</li>
+        <li><i style="background:#f2b705"></i>Meridian V8</li>
+      </ul>
+      <button id="startBtn">START RACE</button>
+      <p class="hint">Touch: left/right arrows to steer, GAS, BRAKE and HB (handbrake for drifts). Keyboard: arrows or WASD, Space for handbrake.</p>
+    </div>
+  </div>
+
+  <div id="loading">Loading track...</div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
